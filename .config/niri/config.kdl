@@ -84,7 +84,7 @@ binds {
     // Applications
     Mod+T { spawn "kitty"; }
     Mod+B { spawn "firefox"; }
-    Mod+E { spawn "luciole"; }
+    Mod+E { spawn-sh "kitty -e yazi"; }
     Mod+R { spawn-sh "noctalia msg panel-toggle launcher"; }
 
     // Noctalia
