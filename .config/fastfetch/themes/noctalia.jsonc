@@ -1,19 +1,19 @@
 {
   "logo": {
     "color": {
-      "1": "#abcbdb",
-      "2": "#bcc8cf"
+      "1": "#d0bcff",
+      "2": "#cebfee"
     }
   },
   "display": {
     "color": {
-      "keys": "#abcbdb",
-      "title": "#bcc8cf"
+      "keys": "#d0bcff",
+      "title": "#cebfee"
     },
     "percent": {
       "color": {
-        "green": "#d6bedf",
-        "yellow": "#abcbdb",
+        "green": "#ffaedc",
+        "yellow": "#d0bcff",
         "red": "#ffb4ab"
       }
     }
