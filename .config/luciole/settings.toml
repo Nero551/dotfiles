@@ -1,0 +1,11 @@
+schema_version = 1
+
+[browser]
+background_opacity = 0.7
+corner_radius_scale = 0.0
+directories_first = true
+hidden_last = false
+show_hidden = true
+sidebar_width = 163
+sort_by = "type"
+sort_descending = false
