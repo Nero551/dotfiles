@@ -1,5 +1,4 @@
 vim.g.mapleader = " "
-vim.keymap.set("n", "<leader>cd", vim.cmd.Ex)
 vim.keymap.set("n", "<leader>t", function()
 	for _, win in ipairs(vim.api.nvim_list_wins()) do
 		local buf = vim.api.nvim_win_get_buf(win)
@@ -10,7 +9,7 @@ vim.keymap.set("n", "<leader>t", function()
 		end
 	end
 
-	vim.cmd("botright 12split")
+	vim.cmd("botright 9split")
 	vim.cmd("terminal")
 	vim.cmd("startinsert")
 end, { desc = "Toggle terminal" })

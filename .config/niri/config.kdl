@@ -48,6 +48,15 @@ layout {
     }
 }
 
+window-rule {
+    draw-border-with-background false
+    opacity 0.9
+    background-effect {
+	blur true
+	xray false
+    }
+}
+
 prefer-no-csd
 
 hotkey-overlay {
