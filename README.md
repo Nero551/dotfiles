@@ -1,2 +1,1 @@
-
-# My dotfiles
+# Arch Niri Noctalia
