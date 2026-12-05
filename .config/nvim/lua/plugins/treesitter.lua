@@ -4,7 +4,7 @@ return {
 		branch = "main",
 		lazy = false,
 		build = ":TSUpdate",
-		main = "nvim-treesitter.configs",
+
 		config = function()
 			require("nvim-treesitter").install({
 				"lua",
@@ -16,8 +16,14 @@ return {
 			})
 
 			vim.api.nvim_create_autocmd("FileType", {
-				pattern = { "lua" },
-
+				pattern = {
+					"lua",
+					"cpp",
+					"c",
+					"rust",
+					"markdown",
+					"python",
+				},
 				callback = function()
 					vim.treesitter.start()
 				end,
