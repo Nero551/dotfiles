@@ -4,6 +4,7 @@ return {
 		branch = "main",
 		lazy = false,
 		build = ":TSUpdate",
+		main = "nvim-treesitter.configs",
 		config = function()
 			require("nvim-treesitter").install({
 				"lua",
