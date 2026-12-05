@@ -1,35 +1,83 @@
 return {
 	{
-		"neovim/nvim-lspconfig",
+		"mason-org/mason-lspconfig.nvim",
 		dependencies = {
-			"williamboman/mason.nvim",
-			"williamboman/mason-lspconfig.nvim",
-			"hrsh7th/nvim-cmp",
-			"hrsh7th/cmp-buffer",
-			"hrsh7th/cmp-path",
-			"saadparwaiz1/cmp_luasnip",
+			"mason-org/mason.nvim",
+			"neovim/nvim-lspconfig",
 			"hrsh7th/cmp-nvim-lsp",
-			"hrsh7th/cmp-nvim-lua",
-			"L3MON4D3/LuaSnip",
-			"rafamadriz/friendly-snippets",
 		},
 		config = function()
 			require("mason").setup()
-			require("mason-lspconfig").setup({
-				handlers = {
-					function(server_name)
-						require("lspconfig")[server_name].setup()
-					end,
+
+			local capabilities = require("cmp_nvim_lsp").default_capabilities()
+
+			vim.lsp.config("*", {
+				capabilities = capabilities,
+			})
+
+			-- Lua language server configuration
+			vim.lsp.config("lua_ls", {
+				settings = {
+					Lua = {
+						runtime = {
+							version = "LuaJIT",
+						},
+						diagnostics = {
+							globals = { "vim" },
+						},
+						workspace = {
+							checkThirdParty = false,
+						},
+						telemetry = {
+							enable = false,
+						},
+					},
 				},
 			})
 
+			require("mason-lspconfig").setup({
+				ensure_installed = {
+					"clangd",
+					"lua_ls",
+					"marksman",
+				},
+			})
+
+			-- Diagnostics
+			vim.diagnostic.config({
+				virtual_text = true,
+				signs = true,
+				underline = true,
+				update_in_insert = false,
+				severity_sort = true,
+				float = {
+					border = "rounded",
+					source = true,
+				},
+			})
+
+			-- LSP keymaps
 			vim.api.nvim_create_autocmd("LspAttach", {
-				callback = function(ev)
-					local opts = { buffer = ev.buf }
+				callback = function(event)
+					local opts = {
+						buffer = event.buf,
+					}
+
 					vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
+
+					vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
+
 					vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
+
+					vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
+
 					vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
+
 					vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
+
+					vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
+
+					vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, opts)
 				end,
 			})
 		end,

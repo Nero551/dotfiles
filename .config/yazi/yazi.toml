@@ -13,11 +13,13 @@ image_quality = 80          # Image preview quality (50-90)
 [opener]
 editor = [ { run = 'nvim %s', block = true, desc = "Neovim" },]
 pdfviewer = [ { run = "okular %s", block = true, desc = "Okular" },]
+mdviewer = [{run = "leaf %s", block = true, desc = "Leaf"},]
 
 [open]
 prepend_rules = [
 {url = "*.cpp", use = "editor"},
 {url = "*.hpp", use = "editor"},
 {url = "*.pdf", use = "pdfviewer"},
-
+{url = "*.md", use = "editor"},
 ]
+
