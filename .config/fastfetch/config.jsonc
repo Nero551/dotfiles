@@ -8,10 +8,6 @@
     "padding": {
       "top": 5,
       "left": 3
-    },
-    "color": {
-      "1": "#c863e1",
-      "2": "#c963d2"
     }
   },
   "modules": [
