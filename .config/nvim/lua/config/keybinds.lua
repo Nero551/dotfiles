@@ -1,4 +1,6 @@
 vim.g.mapleader = " "
+
+vim.keymap.set({ "i", "v", "c" }, "<C-k>", "<Esc>", { desc = "Map Ctrl+l to Esc" })
 vim.keymap.set("n", "<leader>t", function()
 	for _, win in ipairs(vim.api.nvim_list_wins()) do
 		local buf = vim.api.nvim_win_get_buf(win)
