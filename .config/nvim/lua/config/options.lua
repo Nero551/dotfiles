@@ -12,4 +12,5 @@ vim.opt.splitright = true
 vim.opt.splitbelow = true
 vim.opt.undofile = true
 
+vim.o.updatetime = 200
 vim.o.guifont = "JetBrainsMono Nerd Font:h14"

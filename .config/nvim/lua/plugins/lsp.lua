@@ -56,7 +56,16 @@ return {
 				},
 			})
 
-			-- LSP keymaps
+			vim.api.nvim_create_autocmd("CursorHold", {
+				callback = function()
+					vim.diagnostic.open_float(nil, {
+						focus = false,
+						scope = "cursor",
+						border = "rounded",
+						source = true,
+					})
+				end,
+			}) -- LSP keymaps
 			vim.api.nvim_create_autocmd("LspAttach", {
 				callback = function(event)
 					local opts = {
