@@ -13,6 +13,3 @@ vim.opt.splitbelow = true
 vim.opt.undofile = true
 
 vim.o.guifont = "JetBrainsMono Nerd Font:h14"
-
-vim.highlight.priorities.semantic_tokens = 95 -- Default is 125; Tree-sitter is 100
-vim.opt.termguicolors = true

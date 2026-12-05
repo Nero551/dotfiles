@@ -9,3 +9,15 @@ ratio = [1, 4, 3]           # Pane width ratios: [parent, current, preview]
 [preview]
 wrap = "yes"                # Wrap long lines in text previews
 image_quality = 80          # Image preview quality (50-90)
+
+[opener]
+editor = [ { run = 'nvim %s', block = true, desc = "Neovim" },]
+pdfviewer = [ { run = "okular %s", block = true, desc = "Okular" },]
+
+[open]
+prepend_rules = [
+{url = "*.cpp", use = "editor"},
+{url = "*.hpp", use = "editor"},
+{url = "*.pdf", use = "pdfviewer"},
+
+]

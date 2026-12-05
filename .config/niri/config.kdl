@@ -91,6 +91,7 @@ binds {
     Mod+Alt+H { spawn-sh "noctalia msg panel-toggle clipboard"; }
     Mod+Alt+S { spawn-sh "noctalia msg screenshot-region"; }
     Mod+Alt+F { spawn-sh "noctalia msg screenshot-fullscreen"; }
+    Mod+Alt+W {spawn-sh "noctalia msg panel-toggle wallpaper";}
     Mod+Alt+P { spawn-sh "noctalia msg panel-toggle session"; }
     Mod+Ctrl+S { spawn-sh "noctalia msg panel-toggle control-center"; }
 
