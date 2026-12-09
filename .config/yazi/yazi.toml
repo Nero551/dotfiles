@@ -1,0 +1,53 @@
+
+[mgr]
+show_hidden = true          # Show dotfiles by default
+sort_by = "natural"         # Sort options: alphabetical, natural, size, mtime, etc.
+sort_dir_first = true       # Keep folders above files
+linemode = "size"           # Show file size next to names (none, size, mtime, permissions)
+ratio = [1, 4, 3]           # Pane width ratios: [parent, current, preview]
+
+[preview]
+wrap = "yes"                # Wrap long lines in text previews
+image_quality = 80          # Image preview quality (50-90)
+
+
+[opener]
+
+edit = [
+  { run = 'nvim %s', block = true, desc = "Neovim", for = "unix" },
+]
+editor = [ { run = 'nvim %s', block = true, desc = "Neovim" },]
+pdfviewer = [ { run = "okular %s", orphan = true, desc = "Okular" },]
+wine = [{run = "wine %s", orphan = true, desc = "Wine"},]
+
+[open]
+prepend_rules = [
+{url = "*.pdf", use = "pdfviewer"},
+{url = "*.exe", use = "wine"},
+]
+
+[plugin]
+prepend_preloaders = [
+    # Media information
+    { mime = "{audio,video,image}/*", run = "mediainfo" },
+    { mime = "application/{subrip,postscript,illustrator,dvb.ait,vnd.adobe.illustrator,eps}", run = "mediainfo" },
+    { url = "*.{ai,eps,ait}", run = "mediainfo" },
+
+    # Reduce image metadata
+    { mime = "image/*", run = "mediainfo --no-metadata" },
+
+    # Disable video previews
+    { mime = "video/*", run = "mediainfo --no-preview" },
+]
+
+prepend_previewers = [
+    # Archives
+
+    # Media information
+    { mime = "{audio,video,image}/*", run = "mediainfo" },
+    { mime = "application/{subrip,postscript,illustrator,dvb.ait,vnd.adobe.illustrator,eps}", run = "mediainfo" },
+    { url = "*.{ai,eps,ait}", run = "mediainfo" },
+]
+prepend_fetchers = [
+    { url = "*", run = "git", group = "git" },
+]

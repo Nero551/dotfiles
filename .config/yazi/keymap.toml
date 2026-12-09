@@ -1,0 +1,12 @@
+[mgr]
+prepend_keymap = [
+    { on = "M", run = "plugin mount", desc = "Mount a USB or disk drive" },
+    { on = ["C", "a"], run = "plugin compress", desc = "Archive selected files" },
+    { on = ["C", "p"], run = "plugin compress -p", desc = "Archive selected files (password)" },
+    { on = ["C", "h"], run = "plugin compress -ph", desc = "Archive selected files (password+header)" },
+    { on = ["C", "l"], run = "plugin compress -l", desc = "Archive selected files (compression level)" },
+    { on = ["C", "u"], run = "plugin compress -phl", desc = "Archive selected files (password+header+level)" },
+    {on = ["P", "m"], run = "plugin mtp mount", desc = "Mount MTP device"},
+    {on = ["P", "u"], run = "plugin mtp unmount", desc = "Unmount MTP device"},
+    {on = ["P", "j"], run = "plugin mtp jump", desc = "Jump to MTP device"},
+]

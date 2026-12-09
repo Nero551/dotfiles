@@ -1,0 +1,9 @@
+// Managed by the Noctalia cursor plugin - edits here are overwritten.
+cursor {
+    xcursor-theme "Oxygen_Zion"
+    xcursor-size 24
+}
+environment {
+    XCURSOR_THEME "Oxygen_Zion"
+    XCURSOR_SIZE "24"
+}
