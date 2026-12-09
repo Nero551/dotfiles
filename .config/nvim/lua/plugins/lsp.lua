@@ -4,13 +4,13 @@ return {
 		dependencies = {
 			"mason-org/mason.nvim",
 			"neovim/nvim-lspconfig",
-			"hrsh7th/cmp-nvim-lsp",
+			"saghen/blink.cmp",
 		},
 
 		config = function()
 			require("mason").setup()
 
-			local capabilities = require("cmp_nvim_lsp").default_capabilities()
+			local capabilities = require("blink.cmp").get_lsp_capabilities()
 
 			vim.lsp.config("*", {
 				capabilities = capabilities,
@@ -57,6 +57,11 @@ return {
 
 			vim.api.nvim_create_autocmd("LspAttach", {
 				callback = function(event)
+					local opts = {
+						buffer = event.buf,
+						silent = true,
+					}
+
 					vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
 					vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
 					vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)

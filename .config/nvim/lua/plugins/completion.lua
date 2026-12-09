@@ -1,38 +1,65 @@
 return {
 	{
-		"hrsh7th/nvim-cmp",
+		"saghen/blink.cmp",
+		version = "*",
 		dependencies = {
-			"hrsh7th/cmp-nvim-lsp",
-			"hrsh7th/cmp-buffer",
-			"hrsh7th/cmp-path",
+			"rafamadriz/friendly-snippets",
 		},
-		config = function()
-			local cmp = require("cmp")
+		event = "InsertEnter",
 
-			cmp.setup({
-				snippet = {
-					expand = function(args)
-						vim.snippet.expand(args.body)
-					end,
+		opts = {
+			keymap = {
+				preset = "enter",
+				["<C-k>"] = {},
+			},
+
+			appearance = {
+				nerd_font_variant = "mono",
+			},
+
+			completion = {
+				menu = {
+					border = "rounded",
+					draw = {
+						columns = {
+							{ "label", "label_description", gap = 1 },
+							{ "kind_icon", "kind" },
+						},
+					},
 				},
 
-				mapping = cmp.mapping.preset.insert({
-					["<C-Space>"] = cmp.mapping.complete(),
-					["<C-e>"] = cmp.mapping.abort(),
-					["<CR>"] = cmp.mapping.confirm({
-						select = true,
-					}),
-					["<C-n>"] = cmp.mapping.select_next_item(),
-					["<C-p>"] = cmp.mapping.select_prev_item(),
-				}),
+				documentation = {
+					auto_show = true,
+					auto_show_delay_ms = 150,
+					window = {
+						border = "rounded",
+					},
+				},
 
-				sources = cmp.config.sources({
-					{ name = "nvim_lsp" },
-					{ name = "path" },
-				}, {
-					{ name = "buffer" },
-				}),
-			})
-		end,
+				ghost_text = {
+					enabled = true,
+				},
+			},
+
+			signature = {
+				enabled = true,
+				window = {
+					border = "rounded",
+				},
+			},
+
+			sources = {
+				default = {
+					"lsp",
+					"path",
+					"snippets",
+					"buffer",
+				},
+			},
+
+			snippets = {
+				preset = "default",
+			},
+		},
 	},
 }
