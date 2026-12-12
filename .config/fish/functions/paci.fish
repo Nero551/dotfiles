@@ -1,3 +1,3 @@
-function paci --wraps='sudo pacman -Sy' --description 'alias paci=sudo pacman -Sy'
-    sudo pacman -Sy $argv
+function paci --wraps='sudo pacman -Syu' --description 'alias paci=sudo pacman -Syu'
+    sudo pacman -Syu $argv
 end

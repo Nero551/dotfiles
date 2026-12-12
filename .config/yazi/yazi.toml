@@ -17,7 +17,7 @@ edit = [
   { run = 'nvim %s', block = true, desc = "Neovim", for = "unix" },
 ]
 editor = [ { run = 'nvim %s', block = true, desc = "Neovim" },]
-pdfviewer = [ { run = "okular %s", orphan = true, desc = "Okular" },]
+pdfviewer = [ { run = "okular %s", orphan = true, desc = "Okular" },{run = "firefox %s", orphan = true, desc = "Firefox"}]
 wine = [{run = "wine %s", orphan = true, desc = "Wine"},]
 
 [open]
